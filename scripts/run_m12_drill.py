@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.m12.drill import run_operational_drill  # noqa: E402
+from src.m12.drill import OperationalDrillError, run_operational_drill  # noqa: E402
 
 DEFAULT_OUTPUT = ROOT / "artifacts" / "m12-operational-drill-results.json"
 
@@ -54,9 +54,11 @@ def main(argv=None) -> int:
         os.replace(temporary, output)
     except Exception as exc:
         temporary.unlink(missing_ok=True)
-        # Nunca mostrar el texto original del proveedor, rutas ni credenciales.
+        # OperationalDrillError solo emplea mensajes controlados por este módulo.
+        # No mostrar excepciones externas: podrían incluir rutas o credenciales.
+        reason = f": {exc}" if isinstance(exc, OperationalDrillError) else ""
         print(
-            f"M12 falló: {type(exc).__name__}. No existe evidencia de éxito nueva.",
+            f"M12 falló: {type(exc).__name__}{reason}. No existe evidencia de éxito nueva.",
             file=sys.stderr,
         )
         return 1
