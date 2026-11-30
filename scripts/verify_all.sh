@@ -109,4 +109,8 @@ echo "== M09 / seguridad NoSQL y auditoría =="
 bash scripts/verify_m09.sh
 
 echo
-echo "Verificación integrada M01-M09 completada correctamente."
+echo "== M12 / ensayo operativo, runbook y release =="
+bash scripts/verify_m12.sh
+
+echo
+echo "Verificación integrada M01-M09 y M12 completada correctamente."

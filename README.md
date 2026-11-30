@@ -31,3 +31,13 @@ El hito M01 transforma esta base en un contrato de datos ejecutable: agrega el e
 ## Entrega de cada hito
 
 En Classroom entrega el repositorio propio del equipo, el tag semanal solicitado, el SHA exacto y el reporte de `make verify`. El repositorio debe conservar el historial y la evidencia de participación técnica de cada integrante.
+
+## M12 Ensayo operativo
+
+En una copia local con Docker Compose y `.env` configurado, usa `make setup`, `make verify` y `make run`. La verificación ejecuta M01–M09 y después M12. El ensayo M12 mide carga sobre tablas sintéticas de DynamoDB Local y comprueba límites, fallo declarado, recuperación, rollback y autorización de la aplicación.
+
+- [Runbook de preparación, diagnóstico y recuperación](docs/runbook-m12.md)
+- [ADR del ensayo operativo](docs/ADR-012-operational-drill.md)
+- [Resultados del ensayo en JSON](artifacts/m12-operational-drill-results.json)
+- [Evidencia de verificación y release](evidence/m12-operational-drill.json)
+- [Transcripción de la ejecución local](artifacts/m12-local-query-transcript.txt)

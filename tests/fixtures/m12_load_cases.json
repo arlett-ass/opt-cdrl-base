@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "seed": 20261129,
+  "profiles": [
+    {
+      "id": "lectura_autorizada",
+      "scenario": "normal",
+      "operation": "query_by_type_page",
+      "samples": 20,
+      "warmup": 2,
+      "page_size": 20,
+      "event_type": "telemetry.reading",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-01T23:59:59Z",
+      "expected_error": null
+    },
+    {
+      "id": "consulta_vacia",
+      "scenario": "boundary",
+      "operation": "query_by_type_page",
+      "samples": 10,
+      "warmup": 1,
+      "page_size": 10,
+      "event_type": "telemetry.empty_synthetic",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-01T23:59:59Z",
+      "expected_error": null
+    },
+    {
+      "id": "cursor_invalido",
+      "scenario": "declared_failure",
+      "operation": "query_by_type_page_invalid_cursor",
+      "samples": 5,
+      "warmup": 0,
+      "page_size": 10,
+      "event_type": "telemetry.reading",
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2026-01-01T23:59:59Z",
+      "expected_error": "InvalidCursorError"
+    }
+  ]
+}

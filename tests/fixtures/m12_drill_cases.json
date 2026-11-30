@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "m12-david-operational-drill-synthetic",
+  "seed": 20261129,
+  "eventType": "telemetry.reading",
+  "start": "2026-01-01T00:00:00.000000Z",
+  "end": "2026-01-01T01:00:00.000000Z",
+  "devices": [121001, 121002, 121003, 121004, 121005, 121006],
+  "scenarios": [
+    "normal",
+    "boundary1",
+    "boundary2",
+    "declaredFailure",
+    "recovery",
+    "rollback",
+    "security"
+  ]
+}
