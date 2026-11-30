@@ -1,114 +1,114 @@
 {
   "assignmentId": "m12-operational-drill",
-  "generatedAtUtc": "2026-11-30T03:09:19.006342Z",
+  "generatedAtUtc": "2026-11-30T04:09:46.949773Z",
   "environment": {
     "mode": "DynamoDB Local mediante Docker Compose (sin AWS IAM)",
     "python": "3.14.4",
     "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
     "dynamodbLocal": true,
     "awsIamVerified": false,
-    "dynamodbPort": 8000,
+    "dynamodbPort": 18130,
     "tables": "temporales, aisladas y eliminadas al terminar",
     "seed": 20261129
   },
   "load": {
     "samples": 20,
     "warmup": 2,
-    "p50Ms": 71.667,
-    "p95Ms": 107.155,
+    "p50Ms": 29.582,
+    "p95Ms": 43.429,
     "failures": 0,
     "failureRatePct": 0.0,
     "latencyScope": "all_measured_attempts_including_failures; warmup_excluded",
     "measurements": [
       {
         "status": "success",
-        "duration_ms": 75.991
+        "duration_ms": 40.674
       },
       {
         "status": "success",
-        "duration_ms": 72.798
+        "duration_ms": 46.842
       },
       {
         "status": "success",
-        "duration_ms": 69.816
+        "duration_ms": 33.741
       },
       {
         "status": "success",
-        "duration_ms": 71.423
+        "duration_ms": 31.655
       },
       {
         "status": "success",
-        "duration_ms": 71.751
+        "duration_ms": 30.303
       },
       {
         "status": "success",
-        "duration_ms": 71.339
+        "duration_ms": 25.552
       },
       {
         "status": "success",
-        "duration_ms": 71.376
+        "duration_ms": 28.097
       },
       {
         "status": "success",
-        "duration_ms": 71.583
+        "duration_ms": 26.738
       },
       {
         "status": "success",
-        "duration_ms": 68.428
+        "duration_ms": 32.908
       },
       {
         "status": "success",
-        "duration_ms": 66.107
+        "duration_ms": 24.048
       },
       {
         "status": "success",
-        "duration_ms": 74.652
+        "duration_ms": 24.374
       },
       {
         "status": "success",
-        "duration_ms": 128.947
+        "duration_ms": 27.176
       },
       {
         "status": "success",
-        "duration_ms": 106.008
+        "duration_ms": 24.263
       },
       {
         "status": "success",
-        "duration_ms": 85.938
+        "duration_ms": 25.736
       },
       {
         "status": "success",
-        "duration_ms": 70.131
+        "duration_ms": 28.862
       },
       {
         "status": "success",
-        "duration_ms": 74.009
+        "duration_ms": 25.567
       },
       {
         "status": "success",
-        "duration_ms": 76.845
+        "duration_ms": 31.197
       },
       {
         "status": "success",
-        "duration_ms": 70.838
+        "duration_ms": 35.775
       },
       {
         "status": "success",
-        "duration_ms": 73.841
+        "duration_ms": 43.249
       },
       {
         "status": "success",
-        "duration_ms": 71.248
+        "duration_ms": 31.157
       }
     ],
     "emptyQueries": {
       "samples": 10,
-      "p95Ms": 67.928
+      "p95Ms": 48.336
     },
     "invalidCursor": {
       "samples": 5,
       "expectedFailures": 5,
-      "p95Ms": 72.81
+      "p95Ms": 34.422
     }
   },
   "scenarios": {
@@ -145,7 +145,7 @@
     "recovery": {
       "status": "passed",
       "restored": 1,
-      "durationMs": 41.662,
+      "durationMs": 27.735,
       "integrityPassed": true
     },
     "rollback": {
@@ -171,5 +171,17 @@
     "Los percentiles describen solo solicitudes locales secuenciales.",
     "Recuperación y rollback verificados solo con registros sintéticos temporales."
   ],
-  "verificationStatus": "passed"
+  "verificationStatus": "passed",
+  "verification": {
+    "headCommitSha": "96ba0845f5c5686def9c01f35d97bfc469a64afb",
+    "sourceSha256": "bfd50d682d02d00ebb623eb472e19867be70f40dcebaa3fd4cc4ac959ce930fd",
+    "sourceHasLocalChanges": false,
+    "testsBySuite": {
+      "tests/test_m12_workload.py": 36,
+      "tests/test_m12_drill.py": 15,
+      "tests/test_m12_release.py": 15
+    },
+    "testsPassed": 66,
+    "latencyUnit": "ms"
+  }
 }

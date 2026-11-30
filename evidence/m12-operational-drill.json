@@ -1,0 +1,220 @@
+{
+  "assignmentId": "m12-operational-drill",
+  "commitSha": "96ba0845f5c5686def9c01f35d97bfc469a64afb",
+  "repositoryUrl": "https://github.com/arlett-ass/opt-cdrl-base",
+  "commands": [
+    "make setup",
+    "make setup",
+    "make verify",
+    "make queries",
+    "make run"
+  ],
+  "sourceState": {
+    "testedBranch": "feat/m12-release-victor",
+    "baseBranch": "development",
+    "baseCommitSha": "87a93229bb42f97aa60708c1ba8a6fc394e04f7c",
+    "sourceHasLocalChanges": false,
+    "sourceSha256": "bfd50d682d02d00ebb623eb472e19867be70f40dcebaa3fd4cc4ac959ce930fd",
+    "testedFilesSha256": {
+      ".gitattributes": "f545ab0a8ccde367fc91cf58293589936003284215d28777aba04e9ad703c379",
+      "README.md": "29041e98b24f8b941caeee6bff6763463d7fffd323a7507bac1af3baaf45b9d7",
+      "docs/runbook-m12.md": "501b9e77d5050378442da4d8133d5dd79e4bdc62d04f4b560a42a321d9f4ab82",
+      "scripts/m12_release.py": "5357b99a20aaf144c4dad115ddd1526c81cee3dd9ea96bc0b231a4072950fa3b",
+      "scripts/verify_all.sh": "445c02fb98e8992eae9b1c59e65d1817d5b357f9ad5c8381edd3d66a67e45330",
+      "scripts/verify_m12.sh": "74f83bca407ff0f0c18efc8da47d0c635213b2b086a9bc294492f801019278c7",
+      "tests/test_m12_release.py": "616cfbe1b4db8726f70bed1320d0f810f712f9400998e8668e7b91f8f663a23b"
+    },
+    "commitShaStatus": "Commit de código verificado desde una copia limpia. Las huellas corresponden a los bytes del árbol de Git."
+  },
+  "contributions": {
+    "workload": {
+      "author": "Angélica",
+      "pullRequest": "https://github.com/arlett-ass/opt-cdrl-base/pull/46"
+    },
+    "drill": {
+      "author": "David",
+      "pullRequest": "https://github.com/arlett-ass/opt-cdrl-base/pull/47"
+    },
+    "release": {
+      "author": "Víctor",
+      "branch": "feat/m12-release-victor"
+    }
+  },
+  "results": {
+    "environment": {
+      "mode": "Docker Compose / WSL2 / PostgreSQL / DynamoDB Local",
+      "awsIamVerified": false,
+      "versions": [
+        "Python 3.14.4",
+        "Docker 29.7.2",
+        "Docker Compose version v5.5.0",
+        "Linux 6.18.33.2-microsoft-standard-WSL2 x86_64"
+      ],
+      "logicalCpu": 8,
+      "wslMemoryKiB": 8005252,
+      "images": [
+        {
+          "id": "sha256:81bd698b4594e751a3269e4dcd3e03a4a0ec0daf7b72e7aa1abd43cce9887542",
+          "digest": "postgres@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "id": "sha256:9539afb506732e40093bcdb0ab91e448efbd6aba48fee560dc1d5e3b7ddcebb4",
+          "digest": "amazon/dynamodb-local@sha256:ff89bd48ff32cd8d9be5fee8873b65b8854dc408f1afe881be6eb00247bc0dab"
+        }
+      ]
+    },
+    "setup": {
+      "status": "passed",
+      "exitCodes": [
+        0,
+        0
+      ],
+      "idempotent": true,
+      "postgresqlSnapshot": {
+        "devices": {
+          "checksum": "77153ab45560434c72f5f8b5fe54430c",
+          "count": 5
+        },
+        "locations": {
+          "checksum": "38a210afc992b4a426fc98f36fac68d6",
+          "count": 3
+        },
+        "schema_migrations": {
+          "checksum": "ea9b0ab22e37252e140e7f973fa0d855",
+          "count": 3
+        },
+        "telemetry_readings": {
+          "checksum": "95877514670f4fcc0973f0cf053648f2",
+          "count": 50
+        }
+      }
+    },
+    "tests": {
+      "status": "passed",
+      "passed": 411,
+      "total": 411,
+      "m01ThroughM09": 345,
+      "m12": {
+        "tests/test_m12_workload.py": 36,
+        "tests/test_m12_drill.py": 15,
+        "tests/test_m12_release.py": 15
+      }
+    },
+    "verify": {
+      "status": "passed",
+      "exitCode": 0,
+      "scope": "M01–M09 y M12"
+    },
+    "queries": {
+      "status": "passed",
+      "exitCode": 0,
+      "scope": "Consultas SQL de M02 con seed sintético"
+    },
+    "run": {
+      "status": "startup_observed",
+      "exitCode": 2,
+      "composeExitReportedByMake": 130,
+      "stopSignal": "SIGINT",
+      "seconds": 8
+    },
+    "scenarios": {
+      "normal": {
+        "status": "passed",
+        "created": 4,
+        "readBack": 4,
+        "auditRecords": 16
+      },
+      "boundary1": {
+        "status": "passed",
+        "emptyQueries": 10,
+        "emptyResultCount": 10,
+        "invalidCursorRejected": 5
+      },
+      "boundary2": {
+        "status": "passed",
+        "denied": 2,
+        "unchanged": true
+      },
+      "declaredFailure": {
+        "status": "passed",
+        "errorType": "AuditUnavailableError",
+        "beforeCrud": {
+          "operationMayHaveCompleted": false,
+          "eventWritten": false
+        },
+        "afterCrud": {
+          "operationMayHaveCompleted": true,
+          "eventFoundAfterReconciliation": true
+        },
+        "automaticRollbackClaimed": false
+      },
+      "recovery": {
+        "status": "passed",
+        "restored": 1,
+        "durationMs": 27.735,
+        "integrityPassed": true
+      },
+      "rollback": {
+        "status": "passed",
+        "fromVersion": 2,
+        "toVersion": 1,
+        "restoredExactSnapshot": true
+      },
+      "security": {
+        "status": "passed",
+        "auditRecords": 97,
+        "deniedRecords": 2,
+        "applicationAuthorizationVerified": true,
+        "awsIamVerified": false
+      }
+    },
+    "load": {
+      "samples": 20,
+      "warmup": 2,
+      "p50Ms": 29.582,
+      "p95Ms": 43.429,
+      "failures": 0,
+      "failureRatePct": 0.0,
+      "latencyScope": "all_measured_attempts_including_failures; warmup_excluded",
+      "emptyQueries": {
+        "samples": 10,
+        "p95Ms": 48.336
+      },
+      "invalidCursor": {
+        "samples": 5,
+        "expectedFailures": 5,
+        "p95Ms": 34.422
+      }
+    },
+    "artifacts": [
+      {
+        "path": "artifacts/m12-operational-drill-results.json",
+        "sha256": "1ebbe9ace8cfb048bb4c8dc990f20d39638e60b7f373a26f8cdecf927a10fbcb",
+        "generatedAtUtc": "2026-11-30T04:09:46.949773Z"
+      },
+      {
+        "path": "artifacts/m12-local-query-transcript.txt",
+        "sha256": "4ea7d5950f841d96c96c3a007784502d5dbc5e6122382bd10914dfd75937c603"
+      }
+    ]
+  },
+  "assumptions": [
+    "Se usaron tablas temporales y datos sintéticos en un proyecto Compose aislado."
+  ],
+  "limitations": [
+    "Solo DynamoDB Local; AWS IAM y credenciales reales no comprobados.",
+    "Identidades sintéticas: sin autenticación real de usuarios.",
+    "M03 PostgreSQL mantiene pendientes de mínimo privilegio.",
+    "M09 no ofrece transacción atómica entre evento y auditoría.",
+    "GSI con consistencia eventual; espera de propagación fuera de la medición.",
+    "Los percentiles describen solo solicitudes locales secuenciales.",
+    "Recuperación y rollback verificados solo con registros sintéticos temporales.",
+    "El CLI registra duración individual para recuperación y latencias por perfil."
+  ],
+  "submission": {
+    "status": "pending_review",
+    "ciStatus": "pending",
+    "finalCommitSha": null,
+    "tag": null
+  }
+}
