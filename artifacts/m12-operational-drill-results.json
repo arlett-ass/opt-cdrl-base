@@ -1,0 +1,175 @@
+{
+  "assignmentId": "m12-operational-drill",
+  "generatedAtUtc": "2026-11-30T03:09:19.006342Z",
+  "environment": {
+    "mode": "DynamoDB Local mediante Docker Compose (sin AWS IAM)",
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "dynamodbLocal": true,
+    "awsIamVerified": false,
+    "dynamodbPort": 8000,
+    "tables": "temporales, aisladas y eliminadas al terminar",
+    "seed": 20261129
+  },
+  "load": {
+    "samples": 20,
+    "warmup": 2,
+    "p50Ms": 71.667,
+    "p95Ms": 107.155,
+    "failures": 0,
+    "failureRatePct": 0.0,
+    "latencyScope": "all_measured_attempts_including_failures; warmup_excluded",
+    "measurements": [
+      {
+        "status": "success",
+        "duration_ms": 75.991
+      },
+      {
+        "status": "success",
+        "duration_ms": 72.798
+      },
+      {
+        "status": "success",
+        "duration_ms": 69.816
+      },
+      {
+        "status": "success",
+        "duration_ms": 71.423
+      },
+      {
+        "status": "success",
+        "duration_ms": 71.751
+      },
+      {
+        "status": "success",
+        "duration_ms": 71.339
+      },
+      {
+        "status": "success",
+        "duration_ms": 71.376
+      },
+      {
+        "status": "success",
+        "duration_ms": 71.583
+      },
+      {
+        "status": "success",
+        "duration_ms": 68.428
+      },
+      {
+        "status": "success",
+        "duration_ms": 66.107
+      },
+      {
+        "status": "success",
+        "duration_ms": 74.652
+      },
+      {
+        "status": "success",
+        "duration_ms": 128.947
+      },
+      {
+        "status": "success",
+        "duration_ms": 106.008
+      },
+      {
+        "status": "success",
+        "duration_ms": 85.938
+      },
+      {
+        "status": "success",
+        "duration_ms": 70.131
+      },
+      {
+        "status": "success",
+        "duration_ms": 74.009
+      },
+      {
+        "status": "success",
+        "duration_ms": 76.845
+      },
+      {
+        "status": "success",
+        "duration_ms": 70.838
+      },
+      {
+        "status": "success",
+        "duration_ms": 73.841
+      },
+      {
+        "status": "success",
+        "duration_ms": 71.248
+      }
+    ],
+    "emptyQueries": {
+      "samples": 10,
+      "p95Ms": 67.928
+    },
+    "invalidCursor": {
+      "samples": 5,
+      "expectedFailures": 5,
+      "p95Ms": 72.81
+    }
+  },
+  "scenarios": {
+    "normal": {
+      "status": "passed",
+      "created": 4,
+      "readBack": 4,
+      "auditRecords": 16
+    },
+    "boundary1": {
+      "status": "passed",
+      "emptyQueries": 10,
+      "emptyResultCount": 10,
+      "invalidCursorRejected": 5
+    },
+    "boundary2": {
+      "status": "passed",
+      "denied": 2,
+      "unchanged": true
+    },
+    "declaredFailure": {
+      "status": "passed",
+      "errorType": "AuditUnavailableError",
+      "beforeCrud": {
+        "operationMayHaveCompleted": false,
+        "eventWritten": false
+      },
+      "afterCrud": {
+        "operationMayHaveCompleted": true,
+        "eventFoundAfterReconciliation": true
+      },
+      "automaticRollbackClaimed": false
+    },
+    "recovery": {
+      "status": "passed",
+      "restored": 1,
+      "durationMs": 41.662,
+      "integrityPassed": true
+    },
+    "rollback": {
+      "status": "passed",
+      "fromVersion": 2,
+      "toVersion": 1,
+      "restoredExactSnapshot": true
+    },
+    "security": {
+      "status": "passed",
+      "auditRecords": 97,
+      "deniedRecords": 2,
+      "applicationAuthorizationVerified": true,
+      "awsIamVerified": false
+    }
+  },
+  "limitations": [
+    "Solo DynamoDB Local; AWS IAM y credenciales reales no comprobados.",
+    "Identidades sintéticas: sin autenticación real de usuarios.",
+    "M03 PostgreSQL mantiene pendientes de mínimo privilegio.",
+    "M09 no ofrece transacción atómica entre evento y auditoría.",
+    "GSI con consistencia eventual; espera de propagación fuera de la medición.",
+    "Los percentiles describen solo solicitudes locales secuenciales.",
+    "Recuperación y rollback verificados solo con registros sintéticos temporales."
+  ],
+  "verificationStatus": "passed"
+}
