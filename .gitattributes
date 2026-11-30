@@ -6,3 +6,7 @@ Makefile text eol=lf
 *.sql text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
+
+# La evidencia M12 conserva las mismas huellas al clonar en Windows o Linux.
+artifacts/m12-operational-drill-results.json text eol=lf
+artifacts/m12-local-query-transcript.txt text eol=lf
